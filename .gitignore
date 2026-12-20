@@ -43,3 +43,5 @@ Thumbs.db
 
 # Local secrets
 .env
+.dev.vars
+.wrangler/

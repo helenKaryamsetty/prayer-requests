@@ -20,6 +20,18 @@ A responsive Angular prayer request form. The Node server forwards submissions t
 
 This app handles sensitive personal information. Restrict access to the Google Sheet and Apps Script project, use HTTPS in production, and establish an appropriate retention and access policy. Anyone with the Apps Script web app URL can submit directly to the sheet, bypassing protections on the Node server. Protect the public submission endpoints against spam and abuse before public deployment. A network timeout can occur after a row was saved; check the sheet before retrying if a submission cannot be confirmed.
 
+## Deploy to Cloudflare Workers
+
+The Worker serves the static site from `dist/prayer-request/browser` and handles `/api/prayer-requests` using the existing handler in `functions/api/prayer-requests.ts`; no Node server is needed. Configuration is in `wrangler.toml`.
+
+1. Connect the Git repository in Cloudflare Workers & Pages and create a Worker named `prayer-requests`.
+2. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
+3. Add `GOOGLE_SCRIPT_URL` as a secret in the Worker's settings, using the Apps Script `/exec` URL. Without it, submissions return 503.
+
+For a manual deployment, run `npx wrangler login`, then `npm run deploy:cf`, and set the secret with `npx wrangler secret put GOOGLE_SCRIPT_URL`.
+
+To test locally with the Worker, put `GOOGLE_SCRIPT_URL=...` in `.dev.vars` and run `npm run preview:cf`.
+
 ## Development
 
 The `ECONNREFUSED` proxy error for `/api/prayer-requests` means the Node server isn't running on port 4000, so nothing reaches Google Sheets. Copy `.env.example` to `.env`, set `GOOGLE_SCRIPT_URL`, then run `npm run build` followed by `npm run serve:api` (reads `.env`) in one terminal. Then run `npm start` in a separate terminal for the Angular development server at `http://localhost:4200`. The development server proxies `/api` requests to port 4000. Rebuild and restart the Node server after changing server code.

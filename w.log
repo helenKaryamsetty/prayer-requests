@@ -1,0 +1,35 @@
+
+ ⛅️ wrangler 4.176.0
+────────────────────
+✨ Compiled Worker successfully
+Using secrets defined in .env
+Your Worker has access to the following bindings:
+Binding                                                                   Resource                  Mode
+env.CF_PAGES ("1")                                                        Environment Variable      local
+env.CF_PAGES_BRANCH ("main")                                              Environment Variable      local
+env.CF_PAGES_COMMIT_SHA ("2efd9761c97f22fde65470e3992e2ec8f4488...")      Environment Variable      local
+env.CF_PAGES_URL ("https://2efd976.prayer-request.pages....")             Environment Variable      local
+env.GOOGLE_SCRIPT_URL ("(hidden)")                                        Secret                    local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:8799
+[wrangler:info] GET / 200 OK (54ms)
+[wrangler:info] POST /api/prayer-requests 400 Bad Request (34ms)
+[wrangler:warn] The Workers runtime crashed unexpectedly and is being restarted (crash #1). Any additional runtime output above may indicate the cause.
+[wrangler:info] Updated and ready on http://127.0.0.1:8799
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mBuild failed with 1 error:[0m
+
+  [31mX [41;31m[[41;97mERROR[41;31m][0m [1mCould not resolve "D:\\Angular\\NCC\\prayer-request\\.wrangler\\tmp\\bundle-nSusBc\\middleware-loader.entry.ts"[0m
+  
+  
+
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe entry-point file at ".wrangler\tmp\pages-4fdUlc\functionsWorker-0.8968042478456341.mjs" was not found.[0m
+
+  
+  This might mean that your entry-point file needs to be generated (which is the general case when a framework is being used).
+  If that's the case please run your project's build command and try again.
+
+
+🪵  Logs were written to "C:\Users\helen\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-20_00-47-54_091.log"
